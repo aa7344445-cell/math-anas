@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Magic!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="top-nav">
+                <button class="icon-btn" onclick="showScreen(settingsScreen)" title="Settings">⚙️</button>
+                <button class="icon-btn" onclick="showLeaderboard()" title="Leaderboard">🏆</button>
+            </div>
+            <div class="character-bounce" id="main-character-display">🦄</div>
+            <h1>Math Magic!</h1>
+            <p>Learn multiplication the fun way!</p>
+            <div class="level-buttons">
+                <button class="btn btn-easy" onclick="startGame('easy')">Easy (1-5)</button>
+                <button class="btn btn-medium" onclick="startGame('medium')">Medium (1-10)</button>
+                <button class="btn btn-hard" onclick="startGame('hard')">Hard (1-12)</button>
+                <button class="btn btn-custom" onclick="startGame('custom')" id="custom-start-btn" style="display: none;">Custom Play</button>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <h2>Settings</h2>
+            
+            <div class="settings-section">
+                <h3>Choose your buddy!</h3>
+                <div class="character-selector">
+                    <button class="char-btn selected" onclick="selectCharacter('🦄')">🦄</button>
+                    <button class="char-btn" onclick="selectCharacter('🦖')">🦖</button>
+                    <button class="char-btn" onclick="selectCharacter('🦉')">🦉</button>
+                    <button class="char-btn" onclick="selectCharacter('🦊')">🦊</button>
+                    <button class="char-btn" onclick="selectCharacter('🐳')">🐳</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Custom Tables</h3>
+                <p class="small-text">Select tables to practice (or leave empty for normal mode)</p>
+                <div class="table-selector" id="table-selector">
+                    <!-- Checkboxes will be injected by JS -->
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showStartScreen()">Save & Back</button>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <h2>High Scores 🏆</h2>
+            <div class="leaderboard-container">
+                <div class="leaderboard-col">
+                    <h3>Easy</h3>
+                    <ul id="lb-easy"></ul>
+                </div>
+                <div class="leaderboard-col">
+                    <h3>Medium</h3>
+                    <ul id="lb-medium"></ul>
+                </div>
+                <div class="leaderboard-col">
+                    <h3>Hard</h3>
+                    <ul id="lb-hard"></ul>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="showStartScreen()">Back</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <div class="stars" id="star-container"></div>
+                <div class="level-indicator" id="level-indicator">Level: Easy</div>
+            </div>
+            
+            <div class="timer-container">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+
+            <div class="question-container">
+                <div id="character-reaction" class="character-reaction">🦉</div>
+                <div id="question" class="question">3 × 4</div>
+            </div>
+
+            <div class="answers-container" id="answers-container">
+                <!-- Answer buttons will be injected here -->
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen">
+            <div class="character-bounce">🌟</div>
+            <h1>Great Job!</h1>
+            <p>You earned <span id="final-score">0</span> stars!</p>
+            <button class="btn btn-primary" onclick="showStartScreen()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
